@@ -12,13 +12,15 @@ use Illuminate\Database\Eloquent\Collection;
 class AnalyticRepository implements AnalyticRepositoryInterface
 {
 
-    public function create(int $linkId, DateTime $clickedAt, ?string $referrer, ?string $userAgent, string $ipHash, ?string $country, string $deviceType): void
+    public function create(int $linkId, DateTime $clickedAt, ?string $referrer, ?string $userAgent, string $browser, string $platform, string $ipHash, ?string $country, string $deviceType): void
     {
         Analytic::create([
             'link_id' => $linkId,
             'clicked_at' => $clickedAt,
             'referrer' => $referrer,
             'user_agent' => $userAgent,
+            'browser' => $browser,
+            'platform' => $platform,
             'ip_hash' => $ipHash,
             'country' => $country,
             'device_type' => $deviceType

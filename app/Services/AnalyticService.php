@@ -38,6 +38,8 @@ class AnalyticService
                     clickedAt: $dto->clickedAt,
                     referrer: $dto->referrer,
                     userAgent: $dto->userAgent,
+                    browser: $dto->browser,
+                    platform: $dto->platform,
                     ipHash: $ipHash,
                     country: $dto->country,
                     deviceType: $dto->deviceType,

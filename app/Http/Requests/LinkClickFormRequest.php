@@ -40,6 +40,8 @@ class LinkClickFormRequest extends FormRequest
             'clickedAt' => Carbon::now(),
             'referrer' => $this->headers->get('referer'),
             'userAgent' => $agent->getUserAgent(),
+            'browser' => $agent->browser(),
+            'platform' => $agent->platform(),
             'ip' => $this->ip(),
             'country' => null,
             'deviceType' => $agent->deviceType()
