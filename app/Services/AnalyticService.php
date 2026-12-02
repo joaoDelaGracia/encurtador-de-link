@@ -76,6 +76,11 @@ class AnalyticService
         return $this->repository->getDeviceDistribution(idLink: $idLink);
     }
 
+    public function getTopBrowsers(int $idLink)
+    {
+        return $this->repository->getTopBrowsers($idLink);
+    }
+
     public function getSummary(AnalyticsFilterDto $dto, Link $link): array
     {
         $result = [];
@@ -85,6 +90,7 @@ class AnalyticService
                 AnalyticMetricEnum::Clicks => $this->getClicksPerPeriod($dto, $link->id),
                 AnalyticMetricEnum::Countries => $this->getTopCountries($link->id),
                 AnalyticMetricEnum::Devices => $this->getDeviceDistribution($link->id),
+                AnalyticMetricEnum::Browsers => $this->getTopBrowsers($link->id),
             };
         }
 

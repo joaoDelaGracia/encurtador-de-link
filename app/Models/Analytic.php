@@ -12,6 +12,8 @@ class Analytic extends Model
         'clicked_at',
         'referrer',
         'user_agent',
+        'browser',
+        'platform',
         'ip_hash',
         'country',
         'device_type'
@@ -23,5 +25,4 @@ class Analytic extends Model
     {
         return $this->belongsTo(Link::class);
     }
-
 }

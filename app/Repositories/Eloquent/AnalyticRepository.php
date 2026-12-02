@@ -62,4 +62,14 @@ class AnalyticRepository implements AnalyticRepositoryInterface
             ->groupBy('device_type')
             ->get();
     }
+
+    public function getTopBrowsers(int $idLink): Collection
+    {
+        return Analytic::query()
+            ->where('link_id', $idLink)
+            ->selectRaw("browser, COUNT(*) AS total")
+            ->groupBy('browser')
+            ->orderByDesc('total')
+            ->get();
+    }
 }

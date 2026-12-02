@@ -13,4 +13,5 @@ interface AnalyticRepositoryInterface
     public function getClicksPerPeriod(int $linkId, CarbonInterface $from, CarbonInterface $to, GranularityEnum $granularity = GranularityEnum::Day, string $timezone = 'UTC'): Collection;
     public function getTopCountries(int $idLink): Collection;
     public function getDeviceDistribution(int $idLink): Collection;
+    public function getTopBrowsers(int $idLink): Collection;
 }
