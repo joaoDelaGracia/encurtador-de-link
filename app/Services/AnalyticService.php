@@ -33,6 +33,8 @@ class AnalyticService
 
             DB::transaction(function () use ($dto, $linkId, $ipHash, $isUnique) {
 
+                if (!$isUnique) return;
+
                 $this->repository->create(
                     linkId: $linkId,
                     clickedAt: $dto->clickedAt,
@@ -45,9 +47,8 @@ class AnalyticService
                     deviceType: $dto->deviceType,
                 );
 
-                if ($isUnique) {
-                    $this->linkRepository->incrementClickCount($linkId);
-                }
+
+                $this->linkRepository->incrementClickCount($linkId);
             });
         } catch (Throwable $e) {
             Cache::forget($keyCache);
